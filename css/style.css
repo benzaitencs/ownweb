@@ -757,11 +757,6 @@ body {
     transform: scale(1.08);
   }
 }
-.pt-5 .container .row .section-head p {
-  font-size: 2rem;
-  color: #333;
-  padding: 1rem 0;
-}
 .section-head {
   margin-bottom: 60px;
   text-align: center;
@@ -2876,7 +2871,10 @@ section,
 }
 
 .hero-tagline,
-.home h2,
+.home h2 {
+  text-wrap: balance;
+}
+
 .about .row .content p,
 .section-head p,
 .project-section-head p,
@@ -2884,7 +2882,7 @@ section,
 .faq .row .accordion-container .accordion .accordion-body p,
 .footer .footer-top .footer-contact p,
 .footer .footer-top .footer-links ul a {
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .about .row,
@@ -3768,8 +3766,7 @@ section,
 @media (max-width: 767px) {
   .home {
     min-height: 100svh;
-    justify-content: flex-start;
-    padding-top: 20vh;
+    justify-content: center;
     padding-bottom: 9rem;
   }
 
@@ -3845,6 +3842,32 @@ section,
   }
 }
 
+/* iPad-type screens (768x1024, portrait or landscape): use the same bg video as mobile */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .home-bg-video {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    filter: saturate(1.08) contrast(1.04);
+  }
+
+  .home::before {
+    background-image:
+      linear-gradient(180deg, rgba(3, 18, 31, 0.82) 0%, rgba(3, 18, 31, 0.34) 28%, rgba(3, 18, 31, 0.16) 54%, rgba(3, 18, 31, 0.9) 100%),
+      radial-gradient(circle at 50% 31%, rgba(2, 17, 31, 0.76) 0%, rgba(2, 17, 31, 0.48) 36%, rgba(2, 17, 31, 0.08) 66%, transparent 100%),
+      linear-gradient(110deg, rgba(0, 191, 255, 0.12), transparent 42%, rgba(201, 153, 91, 0.1) 100%);
+    background-size: cover;
+    background-position: center;
+    animation: none;
+    z-index: -1;
+  }
+}
+
 @keyframes mobileHeroGlow {
   from {
     opacity: 0.72;
@@ -3907,7 +3930,7 @@ section,
   }
 
   .team .team-grid .card .image::after {
-    content: "EXP";
+    content: "";
     position: absolute;
     top: 4.5rem;
     left: 0.6rem;
@@ -4225,7 +4248,7 @@ h6,
   color: #fff;
   font-size: var(--text-card-title);
   line-height: 1.2;
-  text-align: left;
+  text-align: justify;
 }
 
 @media (max-width: 767px) {
@@ -4240,6 +4263,10 @@ h6,
   .service-showcase .section-head p,
   .testimonial-section-head p {
     max-width: 32rem;
+  }
+
+  .about .row .content p {
+    text-align: center;
   }
 
   .project-showcase .project-card .face.face1 .content {
